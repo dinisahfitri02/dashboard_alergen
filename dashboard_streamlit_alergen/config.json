@@ -1,7 +1,0 @@
-{
-  "model_path": "models/best.pth",
-  "detectron2_config": "config.yaml",
-  "confidence": 0.25,
-  "device": "cpu",
-  "model_note": "Faster R-CNN R-50 FPN Detectron2; satu kelas: komposisi. Sesuaikan confidence berdasarkan hasil validasi."
-}
