@@ -1,0 +1,8 @@
+venv/
+.venv/
+.venv_detectron2/
+.venv_ocr/
+__pycache__/
+*.pyc
+.env
+.streamlit/secrets.toml
