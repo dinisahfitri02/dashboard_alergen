@@ -8,6 +8,3 @@ opencv-python-headless==5.1.0.95
 Pillow==11.3.0
 protobuf>=5.26.1,<8
 PyYAML>=6.0
-
---no-build-isolation
-git+https://github.com/facebookresearch/detectron2.git
