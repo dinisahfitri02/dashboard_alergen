@@ -9,5 +9,5 @@ Pillow==11.3.0
 protobuf>=5.26.1,<8
 PyYAML>=6.0
 
-# Detectron2 0.6 installed separately.
-# See README.md for installation instructions.
+--no-build-isolation
+git+https://github.com/facebookresearch/detectron2.git
