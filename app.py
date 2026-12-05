@@ -16,27 +16,8 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 
-
-@st.cache_resource
-def install_detectron2():
-    if importlib.util.find_spec("detectron2") is None:
-        st.warning("Sedang memasang Detectron2. Mohon tunggu...")
-
-        subprocess.check_call([
-            sys.executable,
-            "-m",
-            "pip",
-            "install",
-            "--no-build-isolation",
-            "git+https://github.com/facebookresearch/detectron2.git@v0.6"
-        ])
-
-    from detectron2.config import get_cfg
-    from detectron2.engine import DefaultPredictor
-
-    return get_cfg, DefaultPredictor
-
-get_cfg, DefaultPredictor = install_detectron2()
+from detectron2.config import get_cfg
+from detectron2.engine import DefaultPredictor
 
 # Menentukan lokasi konfigurasi dan model.
 BASE_DIR = Path(__file__).resolve().parent
