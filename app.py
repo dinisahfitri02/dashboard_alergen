@@ -1,4 +1,3 @@
-
 import os
 import sys
 import json
@@ -22,10 +21,18 @@ if not hasattr(Image, "LINEAR"):
 from detectron2.config import get_cfg
 from detectron2.engine import DefaultPredictor
 
-# Menentukan lokasi konfigurasi dan model.
 BASE_DIR = Path(__file__).resolve().parent
 CONFIG_PATH = BASE_DIR / "config.json"
 ALLERGEN_PATH = BASE_DIR / "allergens.json"
+
+# Membaca konfigurasi dashboard.
+with open(CONFIG_PATH, "r", encoding="utf-8") as file:
+    APP_CONFIG = json.load(file)
+
+MODEL_PATH = BASE_DIR / APP_CONFIG["model_path"]
+DETECTRON2_CONFIG_PATH = BASE_DIR / APP_CONFIG["detectron2_config"]
+CONFIDENCE = APP_CONFIG["confidence"]
+DEVICE = APP_CONFIG["device"]
 
 # Membaca kamus alergen yang disamakan dengan notebook eksperimen.
 with open(ALLERGEN_PATH, "r", encoding="utf-8") as file:
