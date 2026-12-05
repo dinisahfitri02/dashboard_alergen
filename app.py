@@ -15,6 +15,9 @@ import streamlit as st
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw
+# Compatibility untuk Detectron2 dengan Pillow versi baru
+if not hasattr(Image, "LINEAR"):
+    Image.LINEAR = Image.Resampling.BILINEAR
 
 from detectron2.config import get_cfg
 from detectron2.engine import DefaultPredictor
