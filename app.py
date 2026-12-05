@@ -1,33 +1,47 @@
+
 import os
+import sys
 import json
 import re
 import unicodedata
+import subprocess
+import importlib.util
 from pathlib import Path
 
 os.environ["FLAGS_use_mkldnn"] = "0"
 
 import torch
-
 import streamlit as st
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw
-from detectron2.config import get_cfg
-from detectron2.engine import DefaultPredictor
+
+
+@st.cache_resource
+def install_detectron2():
+    if importlib.util.find_spec("detectron2") is None:
+        st.warning("Sedang memasang Detectron2. Mohon tunggu...")
+
+        subprocess.check_call([
+            sys.executable,
+            "-m",
+            "pip",
+            "install",
+            "--no-build-isolation",
+            "git+https://github.com/facebookresearch/detectron2.git@v0.6"
+        ])
+
+    from detectron2.config import get_cfg
+    from detectron2.engine import DefaultPredictor
+
+    return get_cfg, DefaultPredictor
+
+get_cfg, DefaultPredictor = install_detectron2()
 
 # Menentukan lokasi konfigurasi dan model.
 BASE_DIR = Path(__file__).resolve().parent
 CONFIG_PATH = BASE_DIR / "config.json"
 ALLERGEN_PATH = BASE_DIR / "allergens.json"
-
-# Membaca konfigurasi agar model dan threshold mudah diganti setelah eksperimen selesai.
-with open(CONFIG_PATH, "r", encoding="utf-8") as file:
-    CONFIG = json.load(file)
-
-MODEL_PATH = BASE_DIR / CONFIG["model_path"]
-DETECTRON2_CONFIG_PATH = BASE_DIR / CONFIG["detectron2_config"]
-CONFIDENCE = float(CONFIG["confidence"])
-DEVICE = CONFIG.get("device", "cpu")
 
 # Membaca kamus alergen yang disamakan dengan notebook eksperimen.
 with open(ALLERGEN_PATH, "r", encoding="utf-8") as file:
